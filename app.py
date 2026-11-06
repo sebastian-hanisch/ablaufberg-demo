@@ -42,6 +42,17 @@ Ein Güterzug rollt über den **Ablaufberg** auf **Richtungsgleise**; jeder Wage
 eine **exakte Lösung** (OR-Tools CP-SAT) weniger schafft, und was **ein Durchgang kosten darf**, bevor sich die Wahl umdreht.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ablaufberg-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Güterzug rollt Wagen für Wagen über den **Ablaufberg** auf **Richtungsgleise**. Jeder Wagen gehört zu einem Abfahrtszug, seiner **Gruppe**. Gibt es weniger Gleise als Gruppen, muss der Zug mehrfach über den Berg. Die Demo vergleicht das **gruppenweise Abarbeiten**, bei dem je Durchgang einige Gruppen fertig werden, mit **Radix**, das alle Gruppen gleichzeitig nach den Ziffern der Gruppennummer sortiert. Sie rechnet außerdem die **exakte Mindestzahl** an Durchgängen und fragt, was ein Durchgang kosten darf, bevor sich die Wahl umdreht. Gezählt werden Durchgänge und **Wagenbewegungen**. Die Züge sind erfunden und stark vereinfacht: Gleise fassen beliebig viele Wagen, und es gibt nur einen Zug. Die Ergebnisse zeigen Größenordnungen, keine Minutenwerte eines echten Bahnhofs.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/ablaufberg-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Vierter Baustein der Reihe Bahn/Schienenverkehr nach [Taktfahrplan](https://sebastianhanisch-taktfahrplan-demo.streamlit.app/), "
     "[Crew Pairing](https://sebastianhanisch-crew-pairing-demo.streamlit.app/) und [Trassenkonflikt](https://sebastianhanisch-streckenkonflikt-demo.streamlit.app/). "
@@ -232,6 +243,25 @@ Die Zahlen belegen Größenordnungen auf diesen Zügen, keinen realen Betrieb.
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ablaufberg-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Zug mit $n$ Wagen, die zu $m$ Gruppen gehören, und $k$ Richtungsgleise, die wie Warteschlangen arbeiten. Gesucht ist ein Plan, nach dessen $P$ Durchgängen jede Gruppe zusammenhängend steht und die Bergzeit klein ist.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$, $m$, $k$ | Zahl der Wagen, der Gruppen und der Richtungsgleise |
+| $P$, $W$ | Zahl der Durchgänge bzw. der Wagenbewegungen |
+| $s$, $t_w$ | Aufwand je Durchgang bzw. Abdrückzeit je Wagen (Minuten) |
+| $T$ | Bergzeit |
+| $s^*$ | Kipppunkt: Aufwand je Durchgang, bei dem zwei Verfahren gleich lang brauchen |
+| $\kappa_p(c)$ | Gleis des Wagens $c$ im Durchgang $p$ |
+| $v^p_{ab}$ | wahr, wenn Wagen $a$ nach Durchgang $p$ vor Wagen $b$ steht |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/ablaufberg-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Modell.** Wagen $1..n$ mit Gruppe $g(c)$, $k$ Gleise (Warteschlangen). Ein Durchgang ordnet jedem Wagen des Zuges ein Gleis $\kappa(c) \in \{1..k\}$ zu; die neue Folge ist die Verkettung der Gleise in Gleisreihenfolge,
