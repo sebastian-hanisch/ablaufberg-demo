@@ -51,7 +51,7 @@ von Dahlhaus et al. (2000), NP-vollständig.
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen stehen in `tests/test_claims.py`. 20 Züge je Variante (Seeds 100–119), Mittelwerte; in allen 360 Läufen ist die exakte Mindestzahl bewiesen.
+Alle Zahlen stehen in `tests/test_claims.py`. 20 Züge je Variante (Zufalls-Seeds 100–119), Mittelwerte; in allen 360 Läufen ist die exakte Mindestzahl bewiesen.
 
 | Frage | Befund |
 |---|---|
