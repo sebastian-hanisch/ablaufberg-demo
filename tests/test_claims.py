@@ -50,6 +50,20 @@ def test_radix_wins_without_a_choice_in_the_readme(v):
         assert x["passes_radix"] < x["passes_seq_size"] and x["permove_radix"] < x["permove_seq_size"] and x["crossover"] is None
 
 
+def test_radix_dominates_in_exactly_five_variants_with_a_choice(res, v):
+    dominating = [n for n, x in v.items() if x["passes_radix"] <= x["passes_seq_size"] and x["permove_radix"] <= x["permove_seq_size"]]
+    assert dominating == ["4 Gruppen", "16 Gruppen", "2 Gleise", "3 Gleise", "16 Gruppen, 3 Gleise", "12 Gruppen, 2 Gleise"]
+    assert v["4 Gruppen"]["passes_radix"] == v["4 Gruppen"]["passes_seq_size"] == 1.0          # trivial: ein Durchgang für alle
+    for name in ("3 Gleise", "16 Gruppen, 3 Gleise", "12 Gruppen, 2 Gleise"):
+        x = v[name]
+        assert (f"{x['passes_seq_size']:.1f} gegen {x['passes_radix']:.1f}" in README) and f"{x['permove_seq_size']:.2f} gegen {x['permove_radix']:.2f}" in README, name
+
+    def per_train(name):
+        return sum(1 for r in R.rows_of(res, name) if r["methods"]["radix"]["passes"] <= r["methods"]["seq_size"]["passes"] and r["methods"]["radix"]["moves"] <= r["methods"]["seq_size"]["moves"])
+
+    assert [per_train(n) for n in ("16 Gruppen", "2 Gleise", "3 Gleise", "16 Gruppen, 3 Gleise", "12 Gruppen, 2 Gleise")] == [20, 20, 19, 17, 20]
+
+
 def test_largest_first_on_unequal_groups_in_the_readme(v):
     u = v["Ungleiche Gruppen"]
     assert f"**{u['permove_seq_size']:.2f}** statt **{u['permove_seq_num']:.2f}** Bewegungen je Wagen (−{100 * (1 - u['permove_seq_size'] / u['permove_seq_num']):.0f} %)" in README

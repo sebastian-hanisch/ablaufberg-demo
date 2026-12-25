@@ -14,9 +14,11 @@ vergleicht das **gruppenweise Abarbeiten** (je Durchgang ein paar Gruppen fertig
 
 Wie viele Durchgänge über den Berg braucht die Zugbildung, und wann lohnt es sich, wenige Durchgänge (Radix, jeder Wagen in jedem Durchgang) gegen weniger Wagenbewegungen (gruppenweise) zu tauschen? Die Gleise sind
 hier Warteschlangen (wer zuerst rollt, steht vorn): ein anderes Modell als das Abstellen auf LIFO-Plätzen in [hofstellplatz-demo](https://github.com/sebastian-hanisch/hofstellplatz-demo) und
-[stapelplanung-demo](https://github.com/sebastian-hanisch/stapelplanung-demo), und eine Sortieraufgabe statt einer Platzwahl. Das Radix-Verfahren und die Fragestellung (Klassifizieren von Güterzügen mit mehreren
-Durchgängen) stammen aus der Literatur: Jacob, Márton, Maue und Nunkesser, *Multistage Methods for Freight Train Classification*, Networks 57(1), 2011; verwandt, aber eine andere Frage, ist das Train-Marshalling-Problem
-von Dahlhaus et al. (2000), NP-vollständig.
+[stapelplanung-demo](https://github.com/sebastian-hanisch/stapelplanung-demo), und eine Sortieraufgabe statt einer Platzwahl. Die Fragestellung (Güterzüge in mehreren Durchgängen über den Berg klassifizieren) behandeln
+Jacob, Márton, Maue und Nunkesser, [*Multistage Methods for Freight Train Classification*](https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.ATMOS.2007.1179), ATMOS 2007. Radix ist hier eine Vereinfachung in Anlehnung an ihr
+Simultanverfahren (erst nach der Position im Abfahrtszug, dann nach dem Zielzug sortieren): anders als dort verlangt die Demo keine Reihenfolge der Wagen innerhalb einer Gruppe, sie sortiert in jedem Durchgang nach einer Ziffer der Gruppennummer zur Basis k
+und zählt ganze Durchgänge, die Arbeit dagegen jedes Abziehen eines einzelnen Gleises. Verwandt, aber eine andere Frage, ist das Train-Marshalling-Problem (ein Durchgang, möglichst wenige Gleise): nach Dahlhaus u. a. (2000) NP-schwer, wenn die
+Gleiszahl zur Eingabe gehört (zitiert nach [Falsafain und Tamannaei](https://arxiv.org/abs/1903.08364)).
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -58,7 +60,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. 20 Züge je Variante (Zufalls-Seed
 | Wie viele Durchgänge im Standardfall (40 Wagen, 8 Gruppen, 4 Gleise)? | Gruppenweise **3.0**, Radix **2.0**, exakt **2.0**: Die exakte Lösung schlägt Radix in 0 von 20 Zügen. |
 | Was kostet das Gruppenweise gegenüber Radix? | Mehr Durchgänge, aber weniger Wagenbewegungen: im Standardfall **1.61** statt **2.00** Bewegungen je Wagen (größte zuerst). |
 | Wo kippt die Wahl? | Im Standardfall liegt der **Kipppunkt bei 7.9 min** Aufwand je Durchgang: Darunter ist das gruppenweise Abarbeiten schneller, darüber Radix. Bei 60 Wagen 10.4 min, bei ungleichen Gruppen 27.8 min. |
-| Wann gibt es keine Wahl? | Bei 16 Gruppen braucht das Gruppenweise **4.9** Durchgänge gegen **2.0** und bewegt mit **2.32** Bewegungen je Wagen auch mehr als Radix (2.00); bei 2 Gleisen **7.0** Durchgänge gegen **3.0** und **3.60** Bewegungen je Wagen gegen 3.00. Dann gewinnt Radix bei jedem Aufwand je Durchgang. |
+| Wann gibt es keine Wahl? | In fünf Varianten mit 40 Wagen ist Radix im Mittel in beiden Größen besser (dazu der triviale Fall mit 4 Gruppen auf 4 Gleisen, in dem alle gleich sind). Bei 16 Gruppen braucht das Gruppenweise **4.9** Durchgänge gegen **2.0** und bewegt mit **2.32** Bewegungen je Wagen auch mehr als Radix (2.00); bei 2 Gleisen **7.0** Durchgänge gegen **3.0** und **3.60** Bewegungen je Wagen gegen 3.00. Ebenso: 8 Gruppen auf 3 Gleisen (4.0 gegen 2.0 Durchgänge; 2.10 gegen 2.00 Bewegungen je Wagen), 16 Gruppen auf 3 Gleisen (7.0 gegen 3.0; 3.20 gegen 3.00) und 12 Gruppen auf 2 Gleisen (10.8 gegen 4.0; 4.81 gegen 4.00). Mit diesen Mittelwerten gewinnt Radix bei jedem Aufwand je Durchgang; im einzelnen Zug gilt das bei 8 Gruppen auf 3 Gleisen in 19 von 20 und bei 16 Gruppen auf 3 Gleisen in 17 von 20 Zügen. |
 | Hilft es, die großen Gruppen zuerst fertigzustellen? | Bei ungleich großen Gruppen **1.31** statt **1.70** Bewegungen je Wagen (−23 %), bei gleichen Durchgängen. |
 | Schlägt die exakte Lösung Radix? | Nicht im Standardfall (0 von 20) und nicht bei 4 Gleisen mit 12 oder 16 Gruppen. Bei **12 Gruppen auf 3 Gleisen** schafft sie **2.0** statt **3.0** Durchgängen (20 von 20), bei 16 Gruppen auf 3 Gleisen ebenso, bei 12 Gruppen auf 2 Gleisen **3.0** statt **4.0**, bei 8 Gruppen auf 6 Gleisen **1.0** statt **2.0**. |
 | Und die Zuglänge? | Bei 6 Gruppen auf 3 Gleisen schlägt die exakte Lösung Radix in **95 %** der 8-Wagen-Züge, **100 %** der 12-Wagen-Züge, **30 %** der 20-Wagen-Züge und in **0 %** der 30- und 40-Wagen-Züge. |
